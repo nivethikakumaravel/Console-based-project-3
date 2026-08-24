@@ -1,0 +1,23 @@
+import java.util.LinkedHashMap;
+class Customer {
+    int id;
+    String name;
+    String phone;
+    Customer(int id, String name, String phone) {
+        this.id = id;
+        this.name = name;
+        this.phone = phone;
+    }
+}
+class CustomerDAO {
+    LinkedHashMap<Integer, Customer> customers = new LinkedHashMap<>();
+    void addCustomer(int id, String name, String phone) {
+        customers.put(id, new Customer(id, name, phone));
+        System.out.println("Customer added successfully");
+    }
+    void viewCustomers() {
+        for (Customer c : customers.values()) {
+            System.out.println(c.id + " | " + c.name + " | " + c.phone);
+        }
+    }
+}
