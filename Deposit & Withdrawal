@@ -1,0 +1,17 @@
+class TransactionDAO {
+    void deposit(Account account, double amount) {
+        account.balance += amount;
+        System.out.println("Deposit successful");
+    }
+    void withdraw(Account account, double amount) {
+        if (amount <= account.balance) {
+            account.balance -= amount;
+            System.out.println("Withdrawal successful");
+        } else {
+            System.out.println("Insufficient balance");
+        }
+    }
+    void checkBalance(Account account) {
+        System.out.println("Balance: " + account.balance);
+    }
+}
