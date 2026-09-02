@@ -1,0 +1,15 @@
+class TransferDAO {
+    void transfer(Account sender, Account receiver, double amount) {
+        if (amount <= 0) {
+            System.out.println("Invalid amount");
+            return;
+        }
+        if (sender.balance < amount) {
+            System.out.println("Insufficient balance");
+            return;
+        }
+        sender.balance -= amount;
+        receiver.balance += amount;
+        System.out.println("Money transferred successfully");
+    }
+}
